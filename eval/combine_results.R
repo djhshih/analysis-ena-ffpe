@@ -1,11 +1,9 @@
 ## This script is used to combine the results after evaluation of the ffpe filtering models
 library(io)
+source("../common-ffpe-snvf/R/eval.R")
 
 ## Dataset specific
 eval_dirs = c(
-	# "PRJEB8754/dup-unmarked_filtered_pass-orient-pos-sb",
-	# "PRJEB8754/dup-unmarked_filtered_pass-orient-pos-sb-vaf-dp",
-	# "PRJEB8754/dup-unmarked_filtered_pass-orient-pos-sb-vaf-dp-macni"
 	"PRJEB44073/filtered_pass-orientation-exome-blacklist-macni-micr1234",
 	"PRJEB44073/filtered_pass-orientation-exome-blacklist-macni",
 	"PRJEB44073/filtered_pass-orientation-exome-blacklist",
@@ -16,15 +14,16 @@ eval_dirs = c(
 	"SRP044740/filtered_pass-orientation-exome",
 	"SRP065941/filtered_pass-orientation-exome-blacklist-micr1234",
 	"SRP065941/filtered_pass-orientation-exome-blacklist",
-	"SRP065941/filtered_pass-orientation-exome",
-	"SRP065941/filtered_pass-orientation",
-	"PRJEB44073/filtered_pass-orientation",
-	"SRP044740/filtered_pass-orientation"
+	"SRP065941/filtered_pass-orientation-exome"
+	# Pass-only sets (commented out for now)
+	# "PRJEB44073/filtered_pass-orientation",
+	# "SRP044740/filtered_pass-orientation",
+	# "SRP065941/filtered_pass-orientation"
 )
 
 for (eval_dir in eval_dirs){
 	## List name of models that were evaluated. 
-	models <- c("all-models", "mobsnvf", "vafsnvf", "sobdetector", "gatk-obmm", "microsec", "ideafix", "ffpolish", "ffperase")
+	models <- c("all-models", "mobsnvf", "vafsnvf", "sobdetector", "gatk-obmm", "microsec", "ideafix", "ffpolish", "ffperase", "fifa", "firevat", "gatk-fbob")
 
 	message(cat("\tCombining results for: ", eval_dir))
 
@@ -49,8 +48,9 @@ for (eval_dir in eval_dirs){
 
 
 	## List samples based on their path
-	roc_path <- list.files(eval_dir, pattern = "_roc_coordinates.tsv", recursive = TRUE, full.names = TRUE)
+	roc_path <- list_coordinates(eval_dir, "_roc_coordinates")
 	to_remove <- c(paste("", models, sep = "_"), '_roc_coordinates.tsv','_prc_coordinates.tsv')
+	to_remove <- c(to_remove, '_roc_coordinates.parquet', '_prc_coordinates.parquet')
 
 	samples <- unique(sapply(
 		roc_path, 
@@ -69,32 +69,33 @@ for (eval_dir in eval_dirs){
 	for (sample in samples){
 
 		message(sample)
-		paths <- list.files(eval_dir, pattern = sample, recursive = TRUE, full.names = TRUE)
+		paths <- c(list_coordinates(eval_dir, "_roc_coordinates"), list_coordinates(eval_dir, "_prc_coordinates"))
+		paths <- paths[startsWith(basename(paths), paste0(sample, "_"))]
 
 		## Combine ROC
-		roc_paths <- paths[grepl("roc_coordinates.tsv", paths)]
-		roc_paths <- roc_paths[!grepl("all-models_roc_coordinates.tsv", roc_paths)]
+		roc_paths <- paths[grepl("_roc_coordinates\\.(tsv|parquet)$", paths)]
+		roc_paths <- roc_paths[!grepl("all-models_roc_coordinates\\.(tsv|parquet)$", roc_paths)]
 		
 		roc <- do.call(
 			rbind,
-			lapply(roc_paths, read.delim)
+			lapply(roc_paths, read_coordinates)
 		)
 
 		dir <- dirname(roc_paths[1])
-		qwrite(roc, file.path(dir, sprintf("%s_all-models_roc_coordinates.tsv", sample)))
+		write_coordinates(roc, file.path(dir, sprintf("%s_all-models_roc_coordinates.parquet", sample)))
 
 
 		# Combine PRC
-		prc_paths <- paths[grepl("prc_coordinates.tsv", paths)]
-		prc_paths <- prc_paths[!grepl("all-models_prc_coordinates.tsv", prc_paths)]
+		prc_paths <- paths[grepl("_prc_coordinates\\.(tsv|parquet)$", paths)]
+		prc_paths <- prc_paths[!grepl("all-models_prc_coordinates\\.(tsv|parquet)$", prc_paths)]
 		
 		prc <- do.call(
 			rbind,
-			lapply(prc_paths, read.delim)
+			lapply(prc_paths, read_coordinates)
 		)
 
 		dir <- dirname(prc_paths[1])
-		qwrite(prc, file.path(dir, sprintf("%s_all-models_prc_coordinates.tsv", sample)))
+		write_coordinates(prc, file.path(dir, sprintf("%s_all-models_prc_coordinates.parquet", sample)))
 
 	}
 

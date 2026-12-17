@@ -153,129 +153,141 @@ def process_dataset(dataset: str, variant_set: str, annot_path: str, vcf_suffix:
 # 	vcf_suffix=".vcf.gz"
 # )
 
-## ENA Chong21
-process_dataset(
-    dataset = "PRJEB44073",
-    variant_set = "filtered_pass-orientation",
-    annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv"
-)
+# ## ENA Chong21
+# process_dataset(
+#     dataset = "PRJEB44073",
+#     variant_set = "filtered_pass-orientation",
+#     annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv"
+# )
 
-process_dataset(
-    dataset = "PRJEB44073",
-    variant_set = "filtered_pass-orientation-exome",
-    annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv",
-	vcf_suffix=".vcf.gz"
-)
+# process_dataset(
+#     dataset = "PRJEB44073",
+#     variant_set = "filtered_pass-orientation-exome",
+#     annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
 
-process_dataset(
-    dataset = "PRJEB44073",
-    variant_set = "filtered_pass-orientation-exome-blacklist",
-    annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv",
-	vcf_suffix=".vcf.gz"
-)
+# process_dataset(
+#     dataset = "PRJEB44073",
+#     variant_set = "filtered_pass-orientation-exome-blacklist",
+#     annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
 
-process_dataset(
-    dataset = "PRJEB44073",
-    variant_set = "filtered_pass-orientation-exome-blacklist-macni",
-    annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv",
-	vcf_suffix=".vcf.gz"
-)
+# process_dataset(
+#     dataset = "PRJEB44073",
+#     variant_set = "filtered_pass-orientation-exome-blacklist-macni",
+#     annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
 
-process_dataset(
-    dataset = "PRJEB44073",
-    variant_set = "filtered_pass-orientation-dp20-blacklist-macni",
-    annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv"
-)
+# process_dataset(
+#     dataset = "PRJEB44073",
+#     variant_set = "filtered_pass-orientation-dp20-blacklist-macni",
+#     annot_path = f"{repo_root}/annot/PRJEB44073/sample-info_stage3.tsv"
+# )
 
 
 ## ENA SRP044740
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-exome",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-blacklist",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-blacklist-macni",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-exome-blacklist",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-exome-blacklist-macni",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-dp15pileup",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-dp15pileup-blacklist",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-orientation-dp15pileup-blacklist-macni",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
+# process_dataset(
+#     dataset = "SRP044740",
+#     variant_set = "filtered_pass-alignment-exome-blacklist",
+#     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
+# )
+
 process_dataset(
     dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation",
+    variant_set = "filtered_pass-alignment-exome-blacklist-macni",
     annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
 )
 
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-exome",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
-)
+# ## ENA Oh15
+# process_dataset(
+#     dataset = "SRP065941",
+#     variant_set = "filtered_pass-orientation",
+#     annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv"
+# )
 
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-blacklist",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv",
-	vcf_suffix=".vcf.gz"
-)
+# process_dataset(
+#     dataset = "SRP065941",
+#     variant_set = "filtered_pass-orientation-dp20",
+#     annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv"
+# )
 
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-blacklist-macni",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv",
-	vcf_suffix=".vcf.gz"
-)
+# process_dataset(
+#     dataset = "SRP065941",
+#     variant_set = "filtered_pass-orientation-blacklist",
+#     annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
 
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-exome-blacklist",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
-)
+# process_dataset(
+#     dataset = "SRP065941",
+#     variant_set = "filtered_pass-orientation-exome",
+#     annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
 
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-exome-blacklist-macni",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
-)
-
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-dp15pileup",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
-)
-
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-dp15pileup-blacklist",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
-)
-
-process_dataset(
-    dataset = "SRP044740",
-    variant_set = "filtered_pass-orientation-dp15pileup-blacklist-macni",
-    annot_path = f"{repo_root}/annot/SRP044740/sample-info_stage2.tsv"
-)
-
-## ENA Oh15
-process_dataset(
-    dataset = "SRP065941",
-    variant_set = "filtered_pass-orientation",
-    annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv"
-)
-
-process_dataset(
-    dataset = "SRP065941",
-    variant_set = "filtered_pass-orientation-dp20",
-    annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv"
-)
-
-process_dataset(
-    dataset = "SRP065941",
-    variant_set = "filtered_pass-orientation-blacklist",
-    annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv",
-	vcf_suffix=".vcf.gz"
-)
-
-process_dataset(
-    dataset = "SRP065941",
-    variant_set = "filtered_pass-orientation-exome",
-    annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv",
-	vcf_suffix=".vcf.gz"
-)
-
-process_dataset(
-    dataset = "SRP065941",
-    variant_set = "filtered_pass-orientation-exome-blacklist",
-    annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv",
-	vcf_suffix=".vcf.gz"
-)
+# process_dataset(
+#     dataset = "SRP065941",
+#     variant_set = "filtered_pass-orientation-exome-blacklist",
+#     annot_path = f"{repo_root}/annot/SRP065941/sample_annotation_stage2_tumor-only.tsv",
+# 	vcf_suffix=".vcf.gz"
+# )
 
