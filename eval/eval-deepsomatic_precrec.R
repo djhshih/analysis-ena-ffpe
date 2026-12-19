@@ -1,0 +1,18 @@
+#!/usr/bin/env Rscript
+source("eval_common.R")
+
+# PRJEB44073 exome-targeted chain
+run_model_eval("deepsomatic", "PRJEB44073", "filtered_pass-orientation-exome", "filtered_pass-orientation-exome")
+run_model_eval("deepsomatic", "PRJEB44073", "filtered_pass-orientation-exome-blacklist", "filtered_pass-orientation-exome-blacklist")
+run_model_eval("deepsomatic", "PRJEB44073", "filtered_pass-orientation-exome-blacklist-macni", "filtered_pass-orientation-exome-blacklist-macni")
+run_model_eval("deepsomatic", "PRJEB44073", "filtered_pass-orientation-exome-blacklist-macni-micr1234", "filtered_pass-orientation-exome-blacklist-macni")
+
+# SRP044740 DeepSomatic base run was on exome-blacklist.
+run_model_eval("deepsomatic", "SRP044740", "filtered_pass-orientation-exome-blacklist", "filtered_pass-orientation-exome-blacklist")
+run_model_eval("deepsomatic", "SRP044740", "filtered_pass-orientation-exome-blacklist-macni", "filtered_pass-orientation-exome-blacklist-macni")
+run_model_eval("deepsomatic", "SRP044740", "filtered_pass-orientation-exome-blacklist-macni-micr1234", "filtered_pass-orientation-exome-blacklist-macni")
+
+# SRP065941 exome-targeted chain
+run_model_eval("deepsomatic", "SRP065941", "filtered_pass-orientation-exome", "filtered_pass-orientation-exome")
+run_model_eval("deepsomatic", "SRP065941", "filtered_pass-orientation-exome-blacklist", "filtered_pass-orientation-exome-blacklist")
+run_model_eval("deepsomatic", "SRP065941", "filtered_pass-orientation-exome-blacklist-micr1234", "filtered_pass-orientation-exome-blacklist")

@@ -55,5 +55,6 @@ filter_vcf() {
 # --- Execution ---
 
 filter_vcf "filtered_pass-orientation-exome-blacklist" "filtered_pass-orientation-exome-blacklist-macni" "SRP044740"
-
+# filter_vcf "filtered_pass-orientation-dp15pileup-blacklist" "filtered_pass-orientation-dp15pileup-blacklist-macni" "SRP044740"
+# filter_vcf "filtered_pass-alignment-exome-blacklist" "filtered_pass-alignment-exome-blacklist-macni" "SRP044740"
 

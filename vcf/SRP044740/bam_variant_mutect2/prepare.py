@@ -1,83 +1,108 @@
 #!/usr/bin/env python3
 
-# Prepare json input files for WDL mutect2 workflow 
+# Prepare json input files for WDL mutect2 workflow
 
-import os
 import json
-import pandas as pd
-import numpy as np
+import textwrap
+from pathlib import Path
 
 # ---
+project_root = Path("../../..").resolve()
+
+def existance_check(path: Path) -> Path:
+    if path.exists():
+        return path
+    else:
+        raise FileNotFoundError(str(path))
+
+# adjust this to wherever the wdl actually lives relative to project_root
+wdl_path = project_root / "wdl/bam_variant_mutect2.wdl"
 
 # absolute path is required in the json input files for WDL
-ref_root = '../../../data/ref'
-ref_fname = 'Homo_sapiens_assembly38'
-vcf_root = "../../../data/gatk-best-practices/somatic-hg38"
-bam_root = "../../../data/bam"
-bundle_root = "../../../data/gatk-test-data/mutect2"
-intervals_root = "../../../data/ref"
-infname = '../../../annot/SRP044740/sample-info_stage1.tsv'
-gatk_path = "/home/moyukh/miniconda3/envs/ena-ffpe/share/gatk4-4.6.2.0-0/gatk-package-4.6.2.0-local.jar"
+ref_root = project_root / "data/ref"
+ref_fname = "Homo_sapiens_assembly38"
+vcf_root = project_root / "data/gatk-best-practices/somatic-hg38"
+bam_root = project_root / "data/SRP044740/bam"
+bundle_root = project_root / "data/gatk-test-data/mutect2"
+gatk_path = existance_check(Path(
+	"/home/moyukh/miniconda3/envs/bio/share/gatk4-4.6.2.0-0/gatk-package-4.6.2.0-local.jar"
+))
 
-out_dir = 'inputs'
+inputs_dir = Path("inputs").resolve()
+inputs_dir.mkdir(exist_ok=True, parents=True)
 
-if not os.path.exists(out_dir):
-	os.makedirs(out_dir)
+script_dir = Path("job").resolve()
+script_dir.mkdir(exist_ok=True, parents=True)
 
-ref_fpath = os.path.abspath(os.path.join(ref_root, ref_fname))
-vcf_path = os.path.abspath(vcf_root)
-bundle_path = os.path.abspath(bundle_root)
-intervals_path = os.path.abspath(intervals_root)
+ref_stem = str(ref_root / ref_fname)
+ref_fasta = existance_check(Path(ref_stem + ".fasta"))
+ref_fai = existance_check(Path(ref_stem + ".fasta.fai"))
+ref_dict = existance_check(Path(ref_stem + ".dict"))
 
-pheno = pd.read_csv(infname, sep='\t')
+intervals = existance_check(project_root / "mosdepth/SRP044740/results/target_frozen_d15_n13_noblack.bed")
 
+pon = existance_check(vcf_root / "1000g_pon.hg38.vcf.gz")
+pon_idx = existance_check(vcf_root / "1000g_pon.hg38.vcf.gz.tbi")
+gnomad = existance_check(vcf_root / "af-only-gnomad.hg38.vcf.gz")
+gnomad_idx = existance_check(vcf_root / "af-only-gnomad.hg38.vcf.gz.tbi")
+variants_for_contamination = existance_check(vcf_root / "small_exac_common_3.hg38.vcf.gz")
+variants_for_contamination_idx = existance_check(vcf_root / "small_exac_common_3.hg38.vcf.gz.tbi")
+
+realignment_index_bundle = existance_check(bundle_root / "Homo_sapiens_assembly38.index_bundle")
 
 # base wdl input
 base = {
 	'bam_variant_mutect2.run_funcotator': False,
-	'bam_variant_mutect2.intervals': os.path.join(intervals_path, 'wgs_calling_regions.hg38.interval_list'),
-	'bam_variant_mutect2.ref_fasta': ref_fpath + '.fasta',
-	'bam_variant_mutect2.ref_fai': ref_fpath + '.fasta.fai',
-	'bam_variant_mutect2.ref_dict': ref_fpath + '.dict',
-	'bam_variant_mutect2.pon': os.path.join(vcf_path, '1000g_pon.hg38.vcf.gz'),
-	'bam_variant_mutect2.pon_idx': os.path.join(vcf_path, '1000g_pon.hg38.vcf.gz.tbi'),
-	'bam_variant_mutect2.gnomad': os.path.join(vcf_path, 'af-only-gnomad.hg38.vcf.gz'),
-	'bam_variant_mutect2.gnomad_idx': os.path.join(vcf_path, 'af-only-gnomad.hg38.vcf.gz.tbi'),
-	'bam_variant_mutect2.variants_for_contamination':  os.path.join(vcf_path, 'small_exac_common_3.hg38.vcf.gz'),
-	'bam_variant_mutect2.variants_for_contamination_idx': os.path.join(vcf_path, 'small_exac_common_3.hg38.vcf.gz.tbi'),
-	'bam_variant_mutect2.realignment_index_bundle': os.path.join(bundle_path, 'Homo_sapiens_assembly38.index_bundle'),
+	'bam_variant_mutect2.intervals': str(intervals),
+	'bam_variant_mutect2.ref_fasta': str(ref_fasta),
+	'bam_variant_mutect2.ref_fai': str(ref_fai),
+	'bam_variant_mutect2.ref_dict': str(ref_dict),
+	'bam_variant_mutect2.pon': str(pon),
+	'bam_variant_mutect2.pon_idx': str(pon_idx),
+	'bam_variant_mutect2.gnomad': str(gnomad),
+	'bam_variant_mutect2.gnomad_idx': str(gnomad_idx),
+	'bam_variant_mutect2.variants_for_contamination': str(variants_for_contamination),
+	'bam_variant_mutect2.variants_for_contamination_idx': str(variants_for_contamination_idx),
+	'bam_variant_mutect2.realignment_index_bundle': str(realignment_index_bundle),
 	'bam_variant_mutect2.realignment_extra_args': '--dont-skip-filtered-variants',
-	'bam_variant_mutect2.scatter_count': 8,
+	'bam_variant_mutect2.scatter_count': 1,
 	'bam_variant_mutect2.gatk_docker': 'broadinstitute/gatk:4.6.2.0',
-	'bam_variant_mutect2.gatk_override': gatk_path,
-	'bam_variant_mutect2.bam_mutect2.mem': 4,
+	'bam_variant_mutect2.gatk_override': str(gatk_path),
+	'bam_variant_mutect2.mutect2_scatter_mem_gb': 4,
 	'bam_variant_mutect2.run_orientation_bias_mixture_model_filter': True,
 }
 
 # ----
 
-for i in range(pheno.shape[0]):
-	
-	alias = pheno.loc[i, "sample_alias"]
-	run_accession = pheno.loc[i, "run_accession"]
-	
-	bam = f"{bam_root}/{alias}_{run_accession}.bam"
-	bai = f"{bam_root}/{alias}_{run_accession}.bai"
-	
-	if not os.path.exists(bam):
-		raise FileNotFoundError(f"{bam} does not exist")
-	if not os.path.exists(bai):
-		raise FileNotFoundError(f"{bai} does not exist")
+bams = sorted(bam_root.glob("*/*.bam"))
+
+for i, bam in enumerate(bams, start=1):
+
+	sample_name = bam.parent.name
+
+	bam = existance_check(bam)
+	bai = existance_check(bam.with_suffix(bam.suffix + ".bai"))
 
 	# write wdl input json file for each sample
 	out = base.copy()
-	out['bam_variant_mutect2.tumor_bam'] = bam
-	out['bam_variant_mutect2.tumor_bai'] = bai
-	out_path = os.path.join(out_dir, f"{alias}_{run_accession}.inputs")
-	with open(out_path, 'w') as outf:
-		outf.write(json.dumps(out, indent=True, sort_keys=True))
+	out['bam_variant_mutect2.tumor_bam'] = str(bam)
+	out['bam_variant_mutect2.tumor_bai'] = str(bai)
+	inputs_path = inputs_dir / f"{sample_name}.inputs"
+	with inputs_path.open('w') as inpf:
+		inpf.write(json.dumps(out, indent=True, sort_keys=True))
 
-	print(f"Prepared inputs for: {alias}")
+	exec_path = script_dir / f"{sample_name}.sh"
+	execf_content = fr"""
+		#!/usr/bin/env bash
+
+		set -euo pipefail
+
+		cromwell run {wdl_path} -i {inputs_path}
+		"""
+	execf_content = textwrap.dedent(execf_content).lstrip("\n")
+	exec_path.write_text(execf_content)
+
+	print(f"{i}. Prepared inputs for: {sample_name}")
 
 print("Done.")
 

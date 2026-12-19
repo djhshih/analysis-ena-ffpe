@@ -18,7 +18,7 @@ def return_path_if_exists(path: str, abs=True) -> str:
 ref_root = '../../../data/ref'
 ref_fname = 'Homo_sapiens_assembly38'
 vcf_root = "../../../data/gatk-best-practices/somatic-hg38"
-bam_root = "../../../data/PRJEB8754/bam"
+bam_root = "../../../data/PRJEB8754/bam_dup-unmarked"
 bundle_root = "../../../data/gatk-test-data/mutect2"
 intervals_root = "../../../data/misc"
 infname = '../../../annot/PRJEB8754/sample-info_matched-ff-ffpe_on-pat-id-sample-type.tsv'
@@ -51,7 +51,7 @@ base = {
 	'bam_variant_mutect2.variants_for_contamination':  return_path_if_exists(os.path.join(vcf_path, 'small_exac_common_3.hg38.vcf.gz')),
 	'bam_variant_mutect2.variants_for_contamination_idx': return_path_if_exists(os.path.join(vcf_path, 'small_exac_common_3.hg38.vcf.gz.tbi')),
 	# 'bam_variant_mutect2.realignment_index_bundle': os.path.join(bundle_path, 'Homo_sapiens_assembly38.index_bundle'),
-	'bam_variant_mutect2.m2_extra_args': '--disable-read-filter NotDuplicateReadFilter --downsampling-stride 50 --linked-de-bruijn-graph --max-reads-per-alignment-start 0', #  --max-reads-per-alignment-start 500 --dont-use-soft-clipped-bases --annotations-to-exclude StrandBiasBySample --annotations-to-exclude ReadPosRankSumTest
+	'bam_variant_mutect2.m2_extra_args': '--downsampling-stride 1 --linked-de-bruijn-graph --max-reads-per-alignment-start 0', #  --max-reads-per-alignment-start 500 --dont-use-soft-clipped-bases --annotations-to-exclude StrandBiasBySample --annotations-to-exclude ReadPosRankSumTest --disable-read-filter NotDuplicateReadFilter
 	'bam_variant_mutect2.scatter_count': 4,
 	'bam_variant_mutect2.gatk_docker': 'broadinstitute/gatk:4.6.2.0',
 	'bam_variant_mutect2.gatk_override': return_path_if_exists(gatk_path),

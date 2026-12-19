@@ -4,7 +4,7 @@ set -euo pipefail
 
 outdir_root="filtered_pass-orientation-dp15pileup"
 indir="filtered_pass-orientation/*/*.vcf.gz"
-bed_dir="../../pandepth/SRP044740/individual_beds"
+bed_dir="../../pandepth/SRP044740/matched_beds"
 
 for vcf in $indir; do
     
@@ -14,7 +14,8 @@ for vcf in $indir; do
     outdir=${outdir_root}/${sample_name}
     mkdir -p $outdir
 
-    bed_path=${bed_dir}/${sample_name}.bed
+    bed_name=$(echo "$sample_name" | sed -E 's/.*(FFPE|FROZ)([0-9]+).*/matched-sample-\2/')
+    bed_path=${bed_dir}/${bed_name}.bed
 
     # ensure the bed file exists before attempting to filter
     if [[ ! -e "$bed_path" ]]; then

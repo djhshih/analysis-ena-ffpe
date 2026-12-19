@@ -23,7 +23,7 @@ eval_dirs = c(
 
 for (eval_dir in eval_dirs){
 	## List name of models that were evaluated. 
-	models <- c("all-models", "mobsnvf", "vafsnvf", "sobdetector", "gatk-obmm", "microsec", "ideafix", "ffpolish", "ffperase", "fifa", "firevat", "gatk-fbob")
+	models <- c("all-models", "mobsnvf", "vafsnvf", "sobdetector", "gatk-obmm", "microsec", "ideafix", "ffpolish", "ffperase", "fifa", "firevat", "gatk-fbob", "deepsomatic", "ciscall")
 
 	message(cat("\tCombining results for: ", eval_dir))
 

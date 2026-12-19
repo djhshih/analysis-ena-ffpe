@@ -52,7 +52,8 @@ def get_ffpe_snvf_paths(dataset: str, variant_set: str) -> list:
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ideafix.tsv") +
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.gatk-obmm.tsv") +
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffpolish.tsv") +
-		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffperase.tsv")
+		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffperase.tsv") +
+		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.fifa.tsv")
 	)
 
 	return paths
@@ -109,11 +110,11 @@ def filter_dataset(dataset: str, source_variant_set: str, target_variant_set: Op
 	pl.DataFrame(filtering_summary).write_csv(f"{dataset}/{target_variant_set}/blacklist-exclusion_filtering-summary.tsv", separator="\t")
 
 ### Filter specified variant set from each dataset
-# filter_dataset("PRJEB8754", "filtered_pass-orient-pos-sb-ad_dup-unmarked", "filtered_pass-orient-pos-sb-ad-blacklist_dup-unmarked")
-# filter_dataset("PRJEB44073", "filtered_pass-orientation-dp20")
-# filter_dataset("SRP044740", "filtered_pass-orientation-dp20")
-# filter_dataset("SRP065941", "filtered_pass-orientation-dp20")
 
-filter_dataset("PRJEB44073", "filtered_pass-orientation-exome", "filtered_pass-orientation-exome-blacklist", "vcf.gz")
-filter_dataset("SRP044740", "filtered_pass-orientation", "filtered_pass-orientation-exome-blacklist", "vcf.gz")
-filter_dataset("SRP065941", "filtered_pass-orientation", "filtered_pass-orientation-exome-blacklist", "vcf.gz")
+# filter_dataset("PRJEB44073", "filtered_pass-orientation-exome", "filtered_pass-orientation-exome-blacklist", "vcf.gz")
+
+# filter_dataset("SRP044740", "filtered_pass-orientation-exome", "filtered_pass-orientation-exome-blacklist", "vcf.gz")
+filter_dataset("SRP044740", "filtered_pass-orientation-dp15pileup", "filtered_pass-orientation-dp15pileup-blacklist", "vcf.gz")
+
+# filter_dataset("SRP065941", "filtered_pass-orientation-exome", "filtered_pass-orientation-exome-blacklist", "vcf.gz")
+

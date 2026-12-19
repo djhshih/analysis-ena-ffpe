@@ -21,7 +21,7 @@ for vcf in $indir_root/*/*.vcf; do
     mkdir -p $outdir
     outpath="${outdir}/${sample_name}.vcf.gz"
 
-    bcftools view -i "$filter_expression" $vcf -o "$outpath"
+    bcftools view -i "$filter_expression" -Oz -o "$outpath" "$vcf"
     echo -e "\t- Filtered VCF saved to $outpath"
 
     bcftools index -t "$outpath"

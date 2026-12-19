@@ -52,7 +52,8 @@ def get_ffpe_snvf_paths(dataset: str, variant_set: str) -> list:
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ideafix.tsv") +
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.gatk-obmm.tsv") +
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffpolish.tsv") +
-		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffperase.tsv")
+		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffperase.tsv") +
+		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.fifa.tsv")
 	)
 
 	return paths
@@ -119,7 +120,8 @@ def filter_dataset(dataset: str, source_variant_set: str, new_variant_set: Optio
 #     source_variant_set = "dup-unmarked_filtered_pass-orient-pos-sb-vaf-dp"
 # )
 
-filter_dataset("PRJEB44073", "filtered_pass-orientation-exome-blacklist")
-
-filter_dataset("SRP044740", "filtered_pass-orientation-exome-blacklist")
+# filter_dataset("PRJEB44073", "filtered_pass-orientation-exome-blacklist")
+# filter_dataset("SRP044740", "filtered_pass-orientation-exome-blacklist")
+# filter_dataset("SRP044740", "filtered_pass-orientation-dp15pileup-blacklist")
+filter_dataset("SRP044740", "filtered_pass-alignment-exome-blacklist")
 

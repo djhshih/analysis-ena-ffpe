@@ -17,7 +17,9 @@ model_snvf_ext <- c(
 	ffperase = "tsv",
 	fifa = "tsv",
 	firevat = "tsv",
-	"gatk-fbob" = "tsv"
+	"gatk-fbob" = "tsv",
+	deepsomatic = "tsv",
+	ciscall = "tsv"
 )
 
 # Dataset-specific annotation and sample-selection settings.

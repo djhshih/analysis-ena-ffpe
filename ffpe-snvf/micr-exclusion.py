@@ -53,7 +53,8 @@ def get_ffpe_snvf_paths(dataset: str, variant_set: str) -> list:
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ideafix.tsv") +
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.gatk-obmm.tsv") +
 		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffpolish.tsv") +
-		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffperase.tsv")
+		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.ffperase.tsv") +
+		glob.glob(f"{repo_root}/ffpe-snvf/{dataset}/{variant_set}/*/*/*.fifa.tsv")
 	)
 
 	return paths
@@ -90,7 +91,7 @@ def filter_dataset(
 			print(f"MicroSEC result not found at: {msec_res_path}. \nLikely reason: MicroSEC did not successfully for this sample.\n Skipping sample {sample_name}...")
 			continue
 
-		msec_res = pl.read_csv(msec_res_path, separator="\t", infer_schema_length=10000)
+		msec_res = pl.read_csv(msec_res_path, separator="\t", infer_schema_length=100000, null_values="NA").with_columns(pl.col("Pos").cast(pl.Int64))
 		msec_artifacts = msec_res.filter(pl.col(mesc_filter_col).is_not_null())
 		
 		## Remove variants that is seen in MicroSEC artifacts table
@@ -124,26 +125,42 @@ def filter_dataset(
 
 
 ## SNVF MICR Filtering
-filter_dataset(
-		dataset = "PRJEB44073",
-		source_variant_set = "filtered_pass-orientation-exome-blacklist-macni",
-		msec_variant_set = "filtered_pass-orientation-exome",
-		new_variant_set = "filtered_pass-orientation-exome-blacklist-macni-micr1234",
-		mesc_filter_col = "msec_filter_1234"
-	)
+# filter_dataset(
+# 		dataset = "PRJEB44073",
+# 		source_variant_set = "filtered_pass-orientation-exome-blacklist-macni",
+# 		msec_variant_set = "filtered_pass-orientation-exome",
+# 		new_variant_set = "filtered_pass-orientation-exome-blacklist-macni-micr1234",
+# 		mesc_filter_col = "msec_filter_1234"
+# 	)
+
+# filter_dataset(
+# 		dataset = "SRP044740",
+# 		source_variant_set = "filtered_pass-orientation-exome-blacklist-macni",
+# 		msec_variant_set = "filtered_pass-orientation-exome",
+# 		new_variant_set = "filtered_pass-orientation-exome-blacklist-macni-micr1234",
+# 		mesc_filter_col = "msec_filter_1234"
+# 	)
+
+# filter_dataset(
+# 		dataset = "SRP044740",
+# 		source_variant_set = "filtered_pass-orientation-dp15pileup-blacklist-macni",
+# 		msec_variant_set = "filtered_pass-orientation-exome",
+# 		new_variant_set = "filtered_pass-orientation-dp15pileup-blacklist-macni-micr1234",
+# 		mesc_filter_col = "msec_filter_1234"
+# 	)
 
 filter_dataset(
 		dataset = "SRP044740",
-		source_variant_set = "filtered_pass-orientation-exome-blacklist-macni",
-		msec_variant_set = "filtered_pass-orientation-exome-blacklist-macni",
-		new_variant_set = "filtered_pass-orientation-exome-blacklist-macni-micr1234",
+		source_variant_set = "filtered_pass-alignment-exome-blacklist-macni",
+		msec_variant_set = "filtered_pass-orientation-exome",
+		new_variant_set = "filtered_pass-alignment-exome-blacklist-macni-micr1234",
 		mesc_filter_col = "msec_filter_1234"
 	)
 
-filter_dataset(
-		dataset = "SRP065941",
-		source_variant_set = "filtered_pass-orientation-exome-blacklist",
-		msec_variant_set = "filtered_pass-orientation",
-		new_variant_set = "filtered_pass-orientation-exome-blacklist-micr1234",
-		mesc_filter_col = "msec_filter_1234"
-	)
+# filter_dataset(
+# 		dataset = "SRP065941",
+# 		source_variant_set = "filtered_pass-orientation-exome-blacklist",
+# 		msec_variant_set = "filtered_pass-orientation",
+# 		new_variant_set = "filtered_pass-orientation-exome-blacklist-micr1234",
+# 		mesc_filter_col = "msec_filter_1234"
+# 	)

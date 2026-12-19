@@ -12,5 +12,7 @@ Rscript eval-vafsnvf_precrec.R
 Rscript eval-fifa_precrec.R
 Rscript eval-gatk-fbob_precrec.R
 Rscript eval-firevat_precrec.R
+Rscript eval-deepsomatic_precrec.R
+Rscript eval-ciscall_precrec.R
 Rscript combine_results.R
 Rscript make-plots.R

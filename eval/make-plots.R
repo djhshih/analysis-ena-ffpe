@@ -38,7 +38,9 @@ models <- c(
 	"ffperase" = "FFPErase",
 	"fifa" = "FIFA",
 	"gatk-fbob" = "GATK-FBOB",
-	"firevat" = "FIREVAT"
+	"firevat" = "FIREVAT",
+	"deepsomatic" = "DeepSomatic",
+	"ciscall" = "cisCall"
 )
 
 # Map factor levels through character values; indexing a named vector with a

@@ -13,9 +13,9 @@ import glob
 
 # absolute path is required in the json input files for WDL
 ref_root = '../../../data/ref'
-ref_fname = 'Homo_sapiens_assembly38'
+ref_fname = 'Homo_sapiens_assembly19'
 vcf_root = "../../../data/gatk-best-practices/somatic-hg38"
-bam_root = "../../../data/PRJEB44073/bam"
+bam_root = "../../../data/PRJEB44073/bam-sra"
 bundle_root = "../../../data/gatk-test-data/mutect2"
 intervals_root = "../../../data/misc"
 # infname = '../../../annot/PRJEB44073/sample-info_stage1.tsv'
@@ -37,7 +37,7 @@ samples = [path.split("/")[-2] for path in glob.glob(f"{bam_root}/*/*.bam")]
 # base wdl input
 base = {
 	'bam_variant_mutect2.run_funcotator': False,
-	'bam_variant_mutect2.intervals': os.path.join(ref_root, 'wgs_calling_regions.hg38.interval_list'),
+	'bam_variant_mutect2.intervals': os.path.join(intervals_root, 'standard_chromosomes.list'),
 	'bam_variant_mutect2.ref_fasta': ref_fpath + '.fasta',
 	'bam_variant_mutect2.ref_fai': ref_fpath + '.fasta.fai',
 	'bam_variant_mutect2.ref_dict': ref_fpath + '.dict',

@@ -50,5 +50,5 @@ def process_dataset(dataset: str, variant_set: str, vcf_ext: str = "vcf.gz") -> 
 ## Get GATK OBMM results
 # process_dataset(dataset = "PRJEB8754", variant_set = "dup-unmarked_filtered_pass-orient-pos-sb")
 process_dataset(dataset = "PRJEB44073", variant_set = "filtered_pass-orientation")
-process_dataset(dataset = "SRP044740", variant_set = "filtered_pass-orientation")
+process_dataset(dataset = "SRP044740", variant_set = "filtered_pass-orientation-exome-blacklist")
 process_dataset(dataset = "SRP065941", variant_set = "filtered_pass-orientation")

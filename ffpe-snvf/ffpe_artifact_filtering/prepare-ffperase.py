@@ -178,6 +178,8 @@ def get_bed_path(dataset: str, sample_name: str, repo_root: Path = repo_root) ->
 		return exome_bed, exome_bed_padded
 
 	if dataset == "SRP044740":
+		sample_n = sample_name.split("_")[0].removeprefix("BGI-FFPE")
+		srp044740_bed = repo_root / f"pandepth/SRP044740/matched_beds/matched-sample-{sample_n}.bed"
 		return srp044740_bed, srp044740_bed
 
 	if dataset == "SRP065941":
@@ -262,17 +264,18 @@ bash {ffperase_launcher} \\
 
 
 ### Generate for each dataset
-generate_ffperase_scripts(
-	dataset="SRP065941",
-	variant_set="filtered_pass-orientation",
-)
+# generate_ffperase_scripts(
+# 	dataset="SRP065941",
+# 	variant_set="filtered_pass-orientation",
+# )
 
-generate_ffperase_scripts(
-	dataset="PRJEB44073",
-	variant_set="filtered_pass-orientation",
-)
+# generate_ffperase_scripts(
+# 	dataset="PRJEB44073",
+# 	variant_set="filtered_pass-orientation",
+# )
 
 generate_ffperase_scripts(
 	dataset="SRP044740",
-	variant_set="filtered_pass-orientation",
+	variant_set="filtered_pass-orientation-exome-blacklist",
+	script_outdir=repo_root / "ffpe-snvf/ffpe_artifact_filtering/srp044740_clean/script_ffperase",
 )
